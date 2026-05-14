@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>声入人心：AI赋能经典，话本再现风华</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'china-red': '#c41e24',
+            'china-red-dark': '#991b1b',
+            'china-red-light': '#dc2626',
+            'ink': '#1a1a2e',
+            'paper': '#faf8f5',
+            'paper-warm': '#f5f0e8',
+            'gold': '#c9a84c',
+            'gold-light': '#d4b76a',
+            'jade': '#2d6a4f',
+            'jade-light': '#40916c',
+          },
+          fontFamily: {
+            'serif': ['"Noto Serif SC"', 'serif'],
+            'sans': ['"Noto Sans SC"', 'sans-serif'],
+            'calligraphy': ['"Ma Shan Zheng"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: "Noto Sans SC", sans-serif; background-color: #faf8f5; overflow-x: hidden; }
+    
+    .reveal { opacity: 0; transform: translateY(50px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal-left.show { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal-right.show { opacity: 1; transform: translateX(0); }
+    .reveal-scale { opacity: 0; transform: scale(0.8); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal-scale.show { opacity: 1; transform: scale(1); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+    
+    .nav-link { position: relative; padding: 0.5rem 0; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
+      background: linear-gradient(90deg, #c41e24, #dc2626); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateX(-50%); border-radius: 1px;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #c41e24; }
+    
+    .hero-section {
+      min-height: 100vh; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 30%, #faf8f5 60%, #f5f0e8 100%);
+    }
+    .hero-section::before {
+      content: ''; position: absolute; top: -30%; right: -15%; width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(196,30,36,0.06) 0%, transparent 60%);
+      border-radius: 50%; animation: float 8s ease-in-out infinite;
+    }
+    .hero-section::after {
+      content: ''; position: absolute; bottom: -20%; left: -10%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 60%);
+      border-radius: 50%; animation: float 10s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(5deg); }
+    }
+    
+    .hero-title {
+      background: linear-gradient(135deg, #c41e24 0%, #991b1b 50%, #c41e24 100%);
+      background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shine 4s linear infinite;
+    }
+    @keyframes shine {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    
+    .hero-subtitle {
+      position: relative; display: inline-block;
+    }
+    .hero-subtitle::before, .hero-subtitle::after {
+      content: '❖'; position: absolute; top: 50%; transform: translateY(-50%);
+      color: #c41e24; opacity: 0.4; font-size: 0.6em;
+    }
+    .hero-subtitle::before { left: -2rem; }
+    .hero-subtitle::after { right: -2rem; }
+    
+    .ink-deco {
+      position: absolute; pointer-events: none; opacity: 0.15;
+    }
+    
+    .feature-card {
+      background: white; border-radius: 20px; padding: 2.5rem;
+      border: 1px solid rgba(196,30,36,0.06);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, #c41e24, #dc2626, #c41e24);
+      background-size: 200% 100%; transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: left;
+      animation: gradientMove 3s linear infinite;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .feature-card:hover { transform: translateY(-12px); box-shadow: 0 25px 50px rgba(196,30,36,0.12); }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-card .card-bg-icon {
+      position: absolute; bottom: -20px; right: -20px; font-size: 8rem;
+      opacity: 0.03; color: #c41e24; transition: all 0.5s ease;
+    }
+    .feature-card:hover .card-bg-icon { opacity: 0.06; transform: rotate(15deg) scale(1.1); }
+    
+    .feature-icon {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #c41e24; font-size: 1.75rem; margin-bottom: 1.5rem;
+      transition: all 0.4s ease; position: relative; z-index: 1;
+    }
+    .feature-card:hover .feature-icon {
+      background: linear-gradient(135deg, #c41e24 0%, #991b1b 100%);
+      color: white; transform: scale(1.1) rotate(-5deg);
+    }
+    
+    .showcase-card {
+      background: white; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .showcase-card:hover { box-shadow: 0 20px 60px rgba(196,30,36,0.15); }
+    
+    .showcase-img-wrapper {
+      position: relative; overflow: hidden; height: 380px;
+    }
+    .showcase-img-wrapper img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .showcase-card:hover .showcase-img-wrapper img { transform: scale(1.08); }
+    
+    .showcase-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,26,46,0.85) 0%, rgba(26,26,46,0.3) 40%, transparent 70%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem; color: white;
+    }
+    .showcase-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem; background: rgba(196,30,36,0.9);
+      border-radius: 20px; font-size: 0.8rem; font-weight: 500;
+      backdrop-filter: blur(10px); margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+    .showcase-title {
+      font-size: 2.5rem; font-weight: 900; font-family: "Ma Shan Zheng", cursive;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3); letter-spacing: 0.1em;
+    }
+    
+    .carousel-dots {
+      display: flex; gap: 0.75rem; justify-content: center; margin-top: 2rem;
+    }
+    .carousel-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #e5e7eb; cursor: pointer; transition: all 0.4s ease;
+      position: relative;
+    }
+    .carousel-dot::after {
+      content: ''; position: absolute; inset: -4px; border-radius: 50%;
+      border: 2px solid transparent; transition: all 0.4s ease;
+    }
+    .carousel-dot.active { background: #c41e24; transform: scale(1.2); }
+    .carousel-dot.active::after { border-color: rgba(196,30,36,0.3); }
+    .carousel-dot:hover:not(.active) { background: #c41e24; opacity: 0.5; }
+    
+    .carousel-nav-btn {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: white; border: 2px solid rgba(196,30,36,0.15);
+      color: #c41e24; display: flex; align-items: center; justify-content: center;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    .carousel-nav-btn:hover {
+      background: linear-gradient(135deg, #c41e24, #991b1b);
+      color: white; border-color: transparent;
+      transform: scale(1.15); box-shadow: 0 8px 25px rgba(196,30,36,0.3);
+    }
+    
+    .timeline-line {
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, #c41e24, #dc2626, #c41e24);
+      transform: translateX(-50%); border-radius: 2px;
+    }
+    .timeline-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: white; border: 4px solid #c41e24;
+      position: absolute; left: 50%; transform: translateX(-50%);
+      z-index: 2; transition: all 0.4s ease;
+    }
+    .timeline-item:hover .timeline-dot {
+      background: #c41e24; transform: translateX(-50%) scale(1.3);
+      box-shadow: 0 0 20px rgba(196,30,36,0.4);
+    }
+    .timeline-content {
+      background: white; border-radius: 16px; padding: 1.5rem 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid rgba(196,30,36,0.06);
+      transition: all 0.4s ease;
+    }
+    .timeline-item:hover .timeline-content {
+      transform: translateX(8px);
+      box-shadow: 0 8px 30px rgba(196,30,36,0.1);
+    }
+    .timeline-item:nth-child(even):hover .timeline-content {
+      transform: translateX(-8px);
+    }
+    
+    .quote-card {
+      background: white; border-radius: 20px; padding: 2rem;
+      border-left: 4px solid #c41e24;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: all 0.4s ease; position: relative;
+    }
+    .quote-card::before {
+      content: '"'; position: absolute; top: 1rem; right: 1.5rem;
+      font-size: 6rem; color: rgba(196,30,36,0.08);
+      font-family: "Noto Serif SC", serif; line-height: 1;
+      pointer-events: none;
+    }
+    .quote-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(196,30,36,0.1);
+    }
+    .quote-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, #c41e24, #991b1b);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 1.1rem;
+    }
+    
+    .stat-card {
+      background: white; border-radius: 20px; padding: 2rem;
+      text-align: center; border: 1px solid rgba(196,30,36,0.06);
+      transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #c41e24, #dc2626);
+      transform: scaleX(0); transition: transform 0.4s ease;
+    }
+    .stat-card:hover::before { transform: scaleX(1); }
+    .stat-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(196,30,36,0.1); }
+    .stat-number {
+      font-size: 3rem; font-weight: 900; font-family: "Noto Serif SC", serif;
+      background: linear-gradient(135deg, #c41e24, #991b1b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(26,26,46,0.6);
+      backdrop-filter: blur(12px); z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: all 0.4s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      background: white; border-radius: 24px; max-width: 800px; width: 92%;
+      max-height: 88vh; overflow-y: auto;
+      transform: translateY(40px) scale(0.92); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    }
+    .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+    .modal-header {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      padding: 1.75rem 2.5rem; border-bottom: 1px solid rgba(196,30,36,0.1);
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+    }
+    
+    .form-input {
+      width: 100%; padding: 1rem 1.25rem; border: 2px solid #e5e7eb;
+      border-radius: 14px; font-size: 1rem; transition: all 0.4s ease;
+      background: white; position: relative;
+    }
+    .form-input:focus {
+      outline: none; border-color: #c41e24;
+      box-shadow: 0 0 0 5px rgba(196,30,36,0.08), 0 4px 20px rgba(196,30,36,0.1);
+      transform: translateY(-2px);
+    }
+    .form-input::placeholder { color: #9ca3af; }
+    .form-group { position: relative; }
+    .form-group label {
+      position: absolute; left: 1.25rem; top: 1rem; color: #9ca3af;
+      transition: all 0.3s ease; pointer-events: none; font-size: 1rem;
+    }
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label,
+    .form-group textarea:focus + label,
+    .form-group textarea:not(:placeholder-shown) + label {
+      top: -0.6rem; left: 0.8rem; font-size: 0.75rem; color: #c41e24;
+      background: white; padding: 0 0.4rem; font-weight: 600;
+    }
+    
+    .submit-btn {
+      background: linear-gradient(135deg, #c41e24 0%, #991b1b 100%);
+      color: white; padding: 1rem 3rem; border-radius: 14px;
+      font-weight: 700; font-size: 1.05rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none; cursor: pointer; position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .submit-btn::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.6s ease;
+    }
+    .submit-btn:hover::before { left: 100%; }
+    .submit-btn:hover {
+      transform: translateY(-3px); box-shadow: 0 15px 40px rgba(196,30,36,0.35);
+    }
+    .submit-btn:active { transform: translateY(-1px); }
+    
+    .back-to-top {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, #c41e24 0%, #991b1b 100%);
+      color: white; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0; transform: translateY(30px) scale(0.8); pointer-events: none;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 6px 20px rgba(196,30,36,0.3); z-index: 50;
+    }
+    .back-to-top.visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .back-to-top:hover { transform: translateY(-6px) scale(1.1); box-shadow: 0 12px 30px rgba(196,30,36,0.4); }
+    
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1.25rem; background: rgba(196,30,36,0.08);
+      color: #c41e24; border-radius: 30px; font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.05em; margin-bottom: 1rem;
+    }
+    .section-title-main {
+      font-size: 3rem; font-weight: 900; font-family: "Ma Shan Zheng", cursive;
+      color: #1a1a2e; position: relative; display: inline-block;
+      letter-spacing: 0.08em;
+    }
+    .section-title-main::after {
+      content: ''; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 4px; background: linear-gradient(90deg, #c41e24, #dc2626);
+      border-radius: 2px;
+    }
+    .section-desc {
+      color: #6b7280; margin-top: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto;
+      font-size: 1.1rem; line-height: 1.7;
+    }
+    
+    .deco-pattern {
+      position: absolute; pointer-events: none; opacity: 0.04;
+      font-size: 20rem; color: #c41e24; z-index: 0;
+    }
+    
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #c41e24, #dc2626, #c9a84c);
+      background-size: 200% 100%; z-index: 1000;
+      transition: width 0.15s ease; animation: gradientMove 3s linear infinite;
+    }
+    
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #faf8f5; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #c41e24, #991b1b); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #991b1b; }
+    
+    .mobile-menu {
+      position: fixed; top: 0; right: -100%; width: 300px; height: 100vh;
+      background: white; z-index: 60; transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -15px 0 50px rgba(0,0,0,0.15); padding: 2.5rem;
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-overlay {
+      position: fixed; inset: 0; background: rgba(26,26,46,0.4);
+      backdrop-filter: blur(4px); z-index: 55;
+      opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    }
+    .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+    
+    .toast {
+      position: fixed; top: 2rem; left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: #1a1a2e; color: white; padding: 1rem 2.5rem; border-radius: 14px;
+      z-index: 200; opacity: 0; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      font-weight: 500; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-icon { width: 28px; height: 28px; border-radius: 50%; background: #22c55e; display: flex; align-items: center; justify-content: center; }
+    
+    .audio-player {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border-radius: 16px; padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      border: 1px solid rgba(196,30,36,0.1);
+    }
+    .audio-wave {
+      display: flex; align-items: center; gap: 3px; height: 30px;
+    }
+    .audio-wave-bar {
+      width: 3px; background: #c41e24; border-radius: 2px;
+      animation: wave 1s ease-in-out infinite;
+    }
+    .audio-wave-bar:nth-child(1) { height: 8px; animation-delay: 0s; }
+    .audio-wave-bar:nth-child(2) { height: 16px; animation-delay: 0.1s; }
+    .audio-wave-bar:nth-child(3) { height: 24px; animation-delay: 0.2s; }
+    .audio-wave-bar:nth-child(4) { height: 12px; animation-delay: 0.3s; }
+    .audio-wave-bar:nth-child(5) { height: 20px; animation-delay: 0.4s; }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+      background-size: 200% 100%; animation: shimmer 1.5s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    .scroll-mouse {
+      width: 28px; height: 44px; border: 2px solid rgba(196,30,36,0.3);
+      border-radius: 14px; position: relative;
+    }
+    .scroll-mouse::before {
+      content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 8px; background: #c41e24; border-radius: 2px;
+      animation: scrollWheel 2s ease-in-out infinite;
+    }
+    @keyframes scrollWheel {
+      0%, 100% { top: 8px; opacity: 1; }
+      50% { top: 20px; opacity: 0.3; }
+    }
+    
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 16px;
+      cursor: pointer; transition: all 0.5s ease;
+    }
+    .gallery-item img { transition: transform 0.8s ease; width: 100%; height: 250px; object-fit: cover; }
+    .gallery-item:hover img { transform: scale(1.1); }
+    .gallery-item .gallery-overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(196,30,36,0.8) 0%, transparent 60%);
+      opacity: 0; transition: all 0.4s ease; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.5rem; color: white;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    
+    .carousel-slide {
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0; position: absolute; top: 0; left: 0; width: 100%; pointer-events: none;
+    }
+    .carousel-slide.active { opacity: 1; position: relative; pointer-events: auto; }
+  </style>
+</head>
+
+<body class="text-gray-800 relative">
+
+<div class="progress-bar" id="progressBar" style="width: 0%"></div>
+
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="absolute top-5 right-5 text-2xl text-gray-400 hover:text-china-red transition" onclick="toggleMobileMenu()">
+    <i class="fas fa-times"></i>
+  </button>
+  <div class="mt-16 space-y-8">
+    <a href="#intro" class="block text-2xl font-medium hover:text-china-red transition flex items-center gap-3" onclick="toggleMobileMenu()">
+      <i class="fas fa-home text-china-red/50"></i>首页
+    </a>
+    <a href="#project" class="block text-2xl font-medium hover:text-china-red transition flex items-center gap-3" onclick="toggleMobileMenu()">
+      <i class="fas fa-book text-china-red/50"></i>项目介绍
+    </a>
+    <a href="#works" class="block text-2xl font-medium hover:text-china-red transition flex items-center gap-3" onclick="toggleMobileMenu()">
+      <i class="fas fa-palette text-china-red/50"></i>成果展示
+    </a>
+    <a href="#process" class="block text-2xl font-medium hover:text-china-red transition flex items-center gap-3" onclick="toggleMobileMenu()">
+      <i class="fas fa-route text-china-red/50"></i>项目历程
+    </a>
+    <a href="#testimonials" class="block text-2xl font-medium hover:text-china-red transition flex items-center gap-3" onclick="toggleMobileMenu()">
+      <i class="fas fa-comments text-china-red/50"></i>用户反馈
+    </a>
+    <a href="#contact" class="block text-2xl font-medium hover:text-china-red transition flex items-center gap-3" onclick="toggleMobileMenu()">
+      <i class="fas fa-envelope text-china-red/50"></i>联系方式
+    </a>
+  </div>
+  <div class="absolute bottom-8 left-8 right-8">
+    <div class="p-4 bg-paper-warm rounded-xl">
+      <p class="text-sm text-gray-500">AI赋能经典，话本再现风华</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-icon"><i class="fas fa-check text-white text-sm"></i></div>
+  <span id="toastMsg">操作成功</span>
+</div>
+
+<!-- HEADER -->
+<header class="fixed w-full bg-white/85 backdrop-blur-xl z-50 border-b border-gray-100/50 transition-all duration-500" id="header">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+    <a href="#intro" class="flex items-center space-x-3 group">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-china-red to-china-red-dark flex items-center justify-center text-white shadow-lg shadow-china-red/20 group-hover:shadow-china-red/40 transition-all duration-500 group-hover:scale-110">
+        <i class="fas fa-book-open text-lg"></i>
+      </div>
+      <div>
+        <span class="text-xl font-bold font-calligraphy text-china-red tracking-wider">声入人心</span>
+        <span class="hidden sm:block text-xs text-gray-400 -mt-1">AI赋能经典文学</span>
+      </div>
+    </a>
+    
+    <nav class="hidden lg:flex items-center space-x-8">
+      <a href="#intro" class="nav-link font-medium text-gray-600 transition text-sm">首页</a>
+      <a href="#project" class="nav-link font-medium text-gray-600 transition text-sm">项目介绍</a>
+      <a href="#works" class="nav-link font-medium text-gray-600 transition text-sm">成果展示</a>
+      <a href="#process" class="nav-link font-medium text-gray-600 transition text-sm">项目历程</a>
+      <a href="#testimonials" class="nav-link font-medium text-gray-600 transition text-sm">用户反馈</a>
+      <a href="#contact" class="nav-link font-medium text-gray-600 transition text-sm">联系方式</a>
+      <a href="#contact" class="ml-4 px-5 py-2.5 bg-gradient-to-r from-china-red to-china-red-dark text-white rounded-xl text-sm font-semibold hover:shadow-lg hover:shadow-china-red/30 transition-all duration-300 hover:-translate-y-0.5">
+        立即体验
+      </a>
+    </nav>
+    
+    <button class="lg:hidden w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-gray-600 hover:text-china-red hover:bg-china-red/5 transition" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars text-lg"></i>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="intro" class="hero-section min-h-screen flex flex-col justify-center items-center text-center px-6 pt-24 pb-16 relative">
+  <div class="ink-deco top-20 left-10 text-9xl font-calligraphy">墨</div>
+  <div class="ink-deco bottom-32 right-16 text-8xl font-calligraphy">韵</div>
+  
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 px-5 py-2.5 bg-china-red/8 text-china-red rounded-full text-sm font-semibold mb-8 tracking-wider border border-china-red/10">
+        <i class="fas fa-sparkles animate-pulse"></i>
+        <span>人工智能 x 传统文化</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-china-red animate-pulse"></span>
+      </span>
+    </div>
+    
+    <h1 class="reveal delay-1 text-6xl md:text-8xl lg:text-9xl font-black font-calligraphy mb-6 hero-title leading-none">
+      声入人心
+    </h1>
+    
+    <div class="reveal delay-2 mb-8">
+      <p class="text-xl md:text-3xl text-gray-500 font-light tracking-[0.3em] hero-subtitle">
+        AI赋能经典 · 话本再现风华
+      </p>
+    </div>
+    
+    <p class="reveal delay-3 text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed text-lg">
+      以人工智能之力，重塑明清经典文学之声<br>
+      让千年话本在数字时代焕发新生，让经典之声传入人心
+    </p>
+    
+    <div class="reveal delay-4 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#works" class="group px-8 py-4 bg-gradient-to-r from-china-red to-china-red-dark text-white rounded-2xl font-bold text-lg hover:shadow-2xl hover:shadow-china-red/30 transition-all duration-500 hover:-translate-y-1 flex items-center justify-center gap-3">
+        <i class="fas fa-play-circle group-hover:animate-pulse"></i>探索成果
+      </a>
+      <a href="#project" class="group px-8 py-4 bg-white border-2 border-china-red/15 text-china-red rounded-2xl font-bold text-lg hover:bg-china-red/5 hover:border-china-red/30 transition-all duration-500 hover:-translate-y-1 flex items-center justify-center gap-3">
+        <i class="fas fa-book-open"></i>了解项目
+      </a>
+    </div>
+    
+    <div class="reveal delay-5 mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto">
+      <div class="text-center">
+        <div class="text-2xl font-bold font-serif text-china-red">3+</div>
+        <div class="text-xs text-gray-400 mt-1">经典作品</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold font-serif text-china-red">500+</div>
+        <div class="text-xs text-gray-400 mt-1">语音样本</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold font-serif text-china-red">100%</div>
+        <div class="text-xs text-gray-400 mt-1">AI配音</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-10">
+    <span class="text-xs text-gray-400 tracking-widest">向下滚动</span>
+    <div class="scroll-mouse"></div>
+  </div>
+</section>
+<!-- PROJECT -->
+<section id="project" class="px-6 py-28 max-w-7xl mx-auto relative">
+  <div class="deco-pattern -top-20 -left-20 font-calligraphy">文</div>
+  
+  <div class="section-header reveal">
+    <span class="section-badge"><i class="fas fa-compass"></i> 关于项目</span>
+    <h2 class="section-title-main">项目介绍</h2>
+    <p class="section-desc">以明清经典原著为研究对象，探索AI技术赋能经典文学传播的新路径，让传统文化在数字时代重焕生机</p>
+  </div>
+  
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="feature-card reveal delay-1">
+      <i class="fas fa-microscope card-bg-icon"></i>
+      <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+      <h3 class="font-bold text-xl mb-3 text-ink">研究与创新</h3>
+      <p class="text-gray-500 leading-relaxed text-sm">本项目以明清经典原著为研究对象，聚焦于文化数字化传承与创新，探索AI技术赋能经典文学传播的新路径。</p>
+      <div class="mt-4 flex items-center gap-2 text-china-red text-sm font-medium">
+        <span>了解更多</span><i class="fas fa-arrow-right text-xs"></i>
+      </div>
+    </div>
+    
+    <div class="feature-card reveal delay-2">
+      <i class="fas fa-feather-alt card-bg-icon"></i>
+      <div class="feature-icon"><i class="fas fa-feather-alt"></i></div>
+      <h3 class="font-bold text-xl mb-3 text-ink">话本转化</h3>
+      <p class="text-gray-500 leading-relaxed text-sm">团队选取代表性明清小说，如《聊斋志异》《儒林外史》，对原著深入研读，将其转化为通俗易懂的话本形式。</p>
+      <div class="mt-4 flex items-center gap-2 text-china-red text-sm font-medium">
+        <span>了解更多</span><i class="fas fa-arrow-right text-xs"></i>
+      </div>
+    </div>
+    
+    <div class="feature-card reveal delay-3">
+      <i class="fas fa-microphone-lines card-bg-icon"></i>
+      <div class="feature-icon"><i class="fas fa-microphone-lines"></i></div>
+      <h3 class="font-bold text-xl mb-3 text-ink">AI配音</h3>
+      <p class="text-gray-500 leading-relaxed text-sm">收集多样干声素材，构建高质量语音数据库，利用AI为话本配音，增强感染力和传播力。</p>
+      <div class="mt-4 flex items-center gap-2 text-china-red text-sm font-medium">
+        <span>了解更多</span><i class="fas fa-arrow-right text-xs"></i>
+      </div>
+    </div>
+    
+    <div class="feature-card reveal delay-4">
+      <i class="fas fa-chart-line card-bg-icon"></i>
+      <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+      <h3 class="font-bold text-xl mb-3 text-ink">评估优化</h3>
+      <p class="text-gray-500 leading-relaxed text-sm">通过问卷收集反馈，评估项目成效，不断优化体验。探索AI赋能经典文学的新模式。</p>
+      <div class="mt-4 flex items-center gap-2 text-china-red text-sm font-medium">
+        <span>了解更多</span><i class="fas fa-arrow-right text-xs"></i>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+    <div class="stat-card">
+      <div class="stat-number" data-target="3">0</div>
+      <div class="text-gray-500 text-sm mt-2 font-medium">经典作品</div>
+      <div class="text-xs text-gray-400 mt-1">《聊斋志异》等</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-target="500">0</div>
+      <div class="text-gray-500 text-sm mt-2 font-medium">语音样本</div>
+      <div class="text-xs text-gray-400 mt-1">高质量干声</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-target="98">0</div>
+      <div class="text-gray-500 text-sm mt-2 font-medium">满意度 %</div>
+      <div class="text-xs text-gray-400 mt-1">用户反馈</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-target="10000">0</div>
+      <div class="text-gray-500 text-sm mt-2 font-medium">播放次数</div>
+      <div class="text-xs text-gray-400 mt-1">累计收听</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section id="works" class="px-6 py-28 bg-paper-warm relative overflow-hidden">
+  <div class="deco-pattern top-10 right-10 font-calligraphy">艺</div>
+  <div class="deco-pattern bottom-20 left-10 font-calligraphy">典</div>
+  
+  <div class="max-w-6xl mx-auto">
+    <div class="section-header reveal">
+      <span class="section-badge"><i class="fas fa-palette"></i> 成果展示</span>
+      <h2 class="section-title-main">成果展示</h2>
+      <p class="section-desc">精选明清经典话本作品，AI配音呈现，让文字跃然耳畔，让经典声声入耳</p>
+    </div>
+    
+    <div class="relative reveal" id="carousel">
+      <div class="carousel-slide active" data-index="0">
+        <div class="showcase-card">
+          <div class="showcase-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1535063406830-16987355fd29?w=1200&h=600&fit=crop&q=80" alt="婴宁" loading="lazy" onload="this.classList.remove('skeleton')" class="skeleton">
+            <div class="showcase-img-overlay">
+              <span class="showcase-tag"><i class="fas fa-book"></i>《聊斋志异》</span>
+              <h3 class="showcase-title">婴宁</h3>
+              <p class="text-white/70 mt-2 text-sm max-w-md">王子服遇少女婴宁，拈花微笑，嫣然可爱。天真烂漫，笑靥如花。</p>
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-start gap-6">
+              <div class="flex-1">
+                <p class="text-gray-600 leading-relaxed mb-6">
+                  王子服游于上元，遇携梅少女婴宁，拈花微笑，嫣然可爱。后寻至南山，见婴宁于花丛中，天真烂漫，笑靥如花。二人结为夫妇，婴宁以笑解忧，以花传情，终使王母释疑，阖家欢喜。
+                </p>
+                <div class="audio-player">
+                  <button class="w-10 h-10 rounded-full bg-china-red text-white flex items-center justify-center hover:bg-china-red-dark transition" onclick="toggleAudio(this)">
+                    <i class="fas fa-play text-sm"></i>
+                  </button>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm font-medium text-gray-700">AI 话本配音</span>
+                      <span class="text-xs text-gray-400">15:32</span>
+                    </div>
+                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full w-0 bg-gradient-to-r from-china-red to-china-red-light rounded-full transition-all duration-1000" style="width: 35%"></div>
+                    </div>
+                  </div>
+                  <div class="audio-wave">
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="hidden md:flex flex-col gap-3">
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-clock text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">约 15 分钟</div>
+                </div>
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-headphones text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">AI 配音</div>
+                </div>
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-heart text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">2.3k 喜欢</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-china-red to-china-red-dark flex items-center justify-center text-white text-sm">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-medium text-ink">AI 语音合成</div>
+                  <div class="text-xs text-gray-400">基于深度学习技术</div>
+                </div>
+              </div>
+              <button class="px-6 py-3 bg-china-red text-white rounded-xl hover:bg-china-red-dark transition flex items-center gap-2 font-medium shadow-lg shadow-china-red/20 hover:shadow-china-red/40" onclick="openModal('婴宁')">
+                <i class="fas fa-book-reader"></i>阅读全文
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="carousel-slide" data-index="1">
+        <div class="showcase-card">
+          <div class="showcase-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&h=600&fit=crop&q=80" alt="梦狼" loading="lazy" onload="this.classList.remove('skeleton')" class="skeleton">
+            <div class="showcase-img-overlay">
+              <span class="showcase-tag"><i class="fas fa-book"></i>《聊斋志异》</span>
+              <h3 class="showcase-title">梦狼</h3>
+              <p class="text-white/70 mt-2 text-sm max-w-md">白翁长子白甲，为江南县令。夜梦化虎，食人无数，惊醒后忧心如焚。</p>
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-start gap-6">
+              <div class="flex-1">
+                <p class="text-gray-600 leading-relaxed mb-6">
+                  白翁长子白甲，为江南县令。白翁夜梦长子化为猛虎，食人无数，惊醒后忧心如焚。后白甲果因贪虐被革职，白翁悟梦兆之验，劝子改过。白甲终悟，弃官归隐，白氏一门得以保全。
+                </p>
+                <div class="audio-player">
+                  <button class="w-10 h-10 rounded-full bg-china-red text-white flex items-center justify-center hover:bg-china-red-dark transition" onclick="toggleAudio(this)">
+                    <i class="fas fa-play text-sm"></i>
+                  </button>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm font-medium text-gray-700">AI 话本配音</span>
+                      <span class="text-xs text-gray-400">12:18</span>
+                    </div>
+                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-china-red to-china-red-light rounded-full transition-all duration-1000" style="width: 60%"></div>
+                    </div>
+                  </div>
+                  <div class="audio-wave">
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="hidden md:flex flex-col gap-3">
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-clock text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">约 12 分钟</div>
+                </div>
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-headphones text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">AI 配音</div>
+                </div>
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-heart text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">1.8k 喜欢</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-china-red to-china-red-dark flex items-center justify-center text-white text-sm">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-medium text-ink">AI 语音合成</div>
+                  <div class="text-xs text-gray-400">基于深度学习技术</div>
+                </div>
+              </div>
+              <button class="px-6 py-3 bg-china-red text-white rounded-xl hover:bg-china-red-dark transition flex items-center gap-2 font-medium shadow-lg shadow-china-red/20 hover:shadow-china-red/40" onclick="openModal('梦狼')">
+                <i class="fas fa-book-reader"></i>阅读全文
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="carousel-slide" data-index="2">
+        <div class="showcase-card">
+          <div class="showcase-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=1200&h=600&fit=crop&q=80" alt="珊瑚" loading="lazy" onload="this.classList.remove('skeleton')" class="skeleton">
+            <div class="showcase-img-overlay">
+              <span class="showcase-tag"><i class="fas fa-book"></i>《聊斋志异》</span>
+              <h3 class="showcase-title">珊瑚</h3>
+              <p class="text-white/70 mt-2 text-sm max-w-md">安大成娶珊瑚为妻，珊瑚贤淑温良，侍奉婆婆至孝，以德报怨。</p>
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-start gap-6">
+              <div class="flex-1">
+                <p class="text-gray-600 leading-relaxed mb-6">
+                  安大成娶珊瑚为妻，珊瑚贤淑温良，侍奉婆婆至孝。然婆婆苛待，大成无奈休妻。珊瑚被逐后，寄居尼姑庵，日夜纺织自给。后婆婆病重，珊瑚不计前嫌，悉心照料，终使婆婆悔悟，一家团圆。
+                </p>
+                <div class="audio-player">
+                  <button class="w-10 h-10 rounded-full bg-china-red text-white flex items-center justify-center hover:bg-china-red-dark transition" onclick="toggleAudio(this)">
+                    <i class="fas fa-play text-sm"></i>
+                  </button>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm font-medium text-gray-700">AI 话本配音</span>
+                      <span class="text-xs text-gray-400">18:45</span>
+                    </div>
+                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-china-red to-china-red-light rounded-full transition-all duration-1000" style="width: 20%"></div>
+                    </div>
+                  </div>
+                  <div class="audio-wave">
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                    <div class="audio-wave-bar"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="hidden md:flex flex-col gap-3">
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-clock text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">约 18 分钟</div>
+                </div>
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-headphones text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">AI 配音</div>
+                </div>
+                <div class="text-center px-4 py-3 bg-paper-warm rounded-xl">
+                  <i class="fas fa-heart text-china-red mb-1"></i>
+                  <div class="text-xs text-gray-500">3.1k 喜欢</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-china-red to-china-red-dark flex items-center justify-center text-white text-sm">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-medium text-ink">AI 语音合成</div>
+                  <div class="text-xs text-gray-400">基于深度学习技术</div>
+                </div>
+              </div>
+              <button class="px-6 py-3 bg-china-red text-white rounded-xl hover:bg-china-red-dark transition flex items-center gap-2 font-medium shadow-lg shadow-china-red/20 hover:shadow-china-red/40" onclick="openModal('珊瑚')">
+                <i class="fas fa-book-reader"></i>阅读全文
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex items-center justify-center mt-10 gap-6">
+        <button class="carousel-nav-btn" onclick="prevSlide()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="carousel-dots">
+          <div class="carousel-dot active" data-index="0" onclick="goToSlide(0)"></div>
+          <div class="carousel-dot" data-index="1" onclick="goToSlide(1)"></div>
+          <div class="carousel-dot" data-index="2" onclick="goToSlide(2)"></div>
+        </div>
+        <button class="carousel-nav-btn" onclick="nextSlide()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TIMELINE -->
+<section id="process" class="px-6 py-28 max-w-5xl mx-auto relative">
+  <div class="section-header reveal">
+    <span class="section-badge"><i class="fas fa-route"></i> 项目历程</span>
+    <h2 class="section-title-main">项目历程</h2>
+    <p class="section-desc">从选题到成果，每一步都凝聚着团队对传统文化的热爱与对技术创新的追求</p>
+  </div>
+  
+  <div class="relative mt-16">
+    <div class="timeline-line reveal"></div>
+    
+    <div class="timeline-item relative mb-16 reveal-left delay-1">
+      <div class="timeline-dot" style="top: 1.5rem;"></div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="md:text-right md:pr-12">
+          <div class="timeline-content">
+            <span class="inline-block px-3 py-1 bg-china-red/10 text-china-red rounded-full text-xs font-bold mb-3">第一阶段</span>
+            <h3 class="text-xl font-bold text-ink mb-2">选题与研读</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              团队深入研读《聊斋志异》《儒林外史》等明清经典，筛选适合话本转化的代表性篇目，确立项目研究方向。
+            </p>
+          </div>
+        </div>
+        <div class="md:pl-12 hidden md:block">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg h-full">
+            <img src="https://images.unsplash.com/photo-1506880018603-83d5b817b5df?w=500&h=300&fit=crop&q=80" alt="研读" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="timeline-item relative mb-16 reveal-right delay-2">
+      <div class="timeline-dot" style="top: 1.5rem;"></div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="md:pr-12 hidden md:block">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg h-full">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500&h=300&fit=crop&q=80" alt="转化" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="md:pl-12">
+          <div class="timeline-content">
+            <span class="inline-block px-3 py-1 bg-jade/10 text-jade rounded-full text-xs font-bold mb-3">第二阶段</span>
+            <h3 class="text-xl font-bold text-ink mb-2">话本转化</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              将文言文原著转化为通俗易懂的白话话本，保留原著精髓的同时增强可读性，为数字化呈现奠定基础。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="timeline-item relative mb-16 reveal-left delay-3">
+      <div class="timeline-dot" style="top: 1.5rem;"></div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="md:text-right md:pr-12">
+          <div class="timeline-content">
+            <span class="inline-block px-3 py-1 bg-gold/20 text-yellow-700 rounded-full text-xs font-bold mb-3">第三阶段</span>
+            <h3 class="text-xl font-bold text-ink mb-2">AI配音</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              收集多样化干声素材，构建高质量语音数据库，利用深度学习技术为话本生成富有情感的AI配音。
+            </p>
+          </div>
+        </div>
+        <div class="md:pl-12 hidden md:block">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg h-full">
+            <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=500&h=300&fit=crop&q=80" alt="配音" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="timeline-item relative reveal-right delay-4">
+      <div class="timeline-dot" style="top: 1.5rem;"></div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="md:pr-12 hidden md:block">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg h-full">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop&q=80" alt="评估" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="md:pl-12">
+          <div class="timeline-content">
+            <span class="inline-block px-3 py-1 bg-china-red/10 text-china-red rounded-full text-xs font-bold mb-3">第四阶段</span>
+            <h3 class="text-xl font-bold text-ink mb-2">评估与优化</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              通过问卷收集用户反馈，评估项目成效，持续优化AI配音效果与用户体验，探索传统文化数字化传承新模式。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="px-6 py-28 bg-paper-warm relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="section-header reveal">
+      <span class="section-badge"><i class="fas fa-comments"></i> 用户反馈</span>
+      <h2 class="section-title-main">用户反馈</h2>
+      <p class="section-desc">聆听用户的声音，感受AI话本带来的文化新体验</p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="quote-card reveal delay-1">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="quote-avatar">李</div>
+          <div>
+            <div class="font-bold text-ink">李明远</div>
+            <div class="text-xs text-gray-400">文学爱好者</div>
+          </div>
+        </div>
+        <div class="flex gap-1 mb-3">
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          "AI配音的效果令人惊艳！婴宁的笑声通过语音合成技术表现得淋漓尽致，仿佛真的听到了那个天真烂漫的少女在花海中欢笑。"
+        </p>
+      </div>
+      
+      <div class="quote-card reveal delay-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="quote-avatar">王</div>
+          <div>
+            <div class="font-bold text-ink">王雅琴</div>
+            <div class="text-xs text-gray-400">高校教师</div>
+          </div>
+        </div>
+        <div class="flex gap-1 mb-3">
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          "作为古典文学教师，这个项目让我看到了传统文化传承的新可能。话本转化既保留了原著韵味，又让学生更容易理解。"
+        </p>
+      </div>
+      
+      <div class="quote-card reveal delay-3">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="quote-avatar">张</div>
+          <div>
+            <div class="font-bold text-ink">张博文</div>
+            <div class="text-xs text-gray-400">程序员</div>
+          </div>
+        </div>
+        <div class="flex gap-1 mb-3">
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star text-gold text-sm"></i>
+          <i class="fas fa-star-half-alt text-gold text-sm"></i>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          "从技术角度看，语音合成的自然度和情感表达都达到了很高水准。希望未来能支持更多方言版本，让各地用户都能听到家乡味的经典。"
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="px-6 py-28 max-w-7xl mx-auto">
+  <div class="section-header reveal">
+    <span class="section-badge"><i class="fas fa-images"></i> 文化图鉴</span>
+    <h2 class="section-title-main">文化图鉴</h2>
+    <p class="section-desc">用视觉呈现传统文化的魅力，每一帧都是一幅水墨画卷</p>
+  </div>
+  
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+    <div class="gallery-item reveal delay-1 md:col-span-2 md:row-span-2">
+      <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&h=500&fit=crop&q=80" alt="水墨山水">
+      <div class="gallery-overlay">
+        <h4 class="font-bold text-lg">水墨山水</h4>
+        <p class="text-sm text-white/70">传统国画意境</p>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=300&h=250&fit=crop&q=80" alt="古典园林">
+      <div class="gallery-overlay">
+        <h4 class="font-bold">古典园林</h4>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1535063406830-16987355fd29?w=300&h=250&fit=crop&q=80" alt="梅花">
+      <div class="gallery-overlay">
+        <h4 class="font-bold">梅花傲雪</h4>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-4">
+      <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300&h=250&fit=crop&q=80" alt="竹林">
+      <div class="gallery-overlay">
+        <h4 class="font-bold">竹林清风</h4>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-5">
+      <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=300&h=250&fit=crop&q=80" alt="古建筑">
+      <div class="gallery-overlay">
+        <h4 class="font-bold">古韵建筑</h4>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact" class="px-6 py-28 max-w-5xl mx-auto">
+  <div class="section-header reveal">
+    <span class="section-badge"><i class="fas fa-envelope"></i> 联系我们</span>
+    <h2 class="section-title-main">联系方式</h2>
+    <p class="section-desc">期待与您交流，共同探讨AI与传统文化融合之道</p>
+  </div>
+  
+  <div class="grid md:grid-cols-5 gap-8 reveal">
+    <div class="md:col-span-2 space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-china-red/10 flex items-center justify-center text-china-red mb-4">
+          <i class="fas fa-user text-xl"></i>
+        </div>
+        <h4 class="font-bold text-ink mb-1">项目负责人</h4>
+        <p class="text-gray-600">梁宗源</p>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-china-red/10 flex items-center justify-center text-china-red mb-4">
+          <i class="fas fa-phone text-xl"></i>
+        </div>
+        <h4 class="font-bold text-ink mb-1">联系电话</h4>
+        <p class="text-gray-600">13276013019</p>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-china-red/10 flex items-center justify-center text-china-red mb-4">
+          <i class="fas fa-envelope text-xl"></i>
+        </div>
+        <h4 class="font-bold text-ink mb-1">电子邮箱</h4>
+        <p class="text-gray-600">2462445649@qq.com</p>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-china-red/10 flex items-center justify-center text-china-red mb-4">
+          <i class="fas fa-map-marker-alt text-xl"></i>
+        </div>
+        <h4 class="font-bold text-ink mb-1">项目地址</h4>
+        <p class="text-gray-600">福建省福州市</p>
+      </div>
+    </div>
+    
+    <div class="md:col-span-3">
+      <form class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm" onsubmit="handleSubmit(event)">
+        <div class="space-y-5">
+          <div class="form-group">
+            <input type="text" id="name" placeholder=" " class="form-input" required>
+            <label for="name">姓名</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder=" " class="form-input" required>
+            <label for="email">邮箱</label>
+          </div>
+          <div class="form-group">
+            <input type="text" id="subject" placeholder=" " class="form-input">
+            <label for="subject">主题</label>
+          </div>
+          <div class="form-group">
+            <textarea id="message" placeholder=" " rows="4" class="form-input resize-none" required></textarea>
+            <label for="message">留言内容</label>
+          </div>
+          <button type="submit" class="submit-btn w-full">
+            <i class="fas fa-paper-plane"></i>提交留言
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<<footer class="bg-ink text-white py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <div class="md:col-span-2">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-china-red flex items-center justify-center text-white">
+            <i class="fas fa-book-open text-lg"></i>
+          </div>
+          <span class="text-xl font-bold font-calligraphy">声入人心</span>
+        </div>
+        <p class="text-gray-400 leading-relaxed max-w-md">
+          以AI赋能明清经典文学，实现话本化数字传承。让千年文化在数字时代焕发新生，让经典之声传入人心。
+        </p>
+        <div class="flex gap-3 mt-6">
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-china-red transition">
+            <i class="fab fa-weixin"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-china-red transition">
+            <i class="fab fa-weibo"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-china-red transition">
+            <i class="fab fa-bilibili"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-china-red transition">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-gold-light">快速链接</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#intro" class="hover:text-white transition">首页</a></li>
+          <li><a href="#project" class="hover:text-white transition">项目介绍</a></li>
+          <li><a href="#works" class="hover:text-white transition">成果展示</a></li>
+          <li><a href="#process" class="hover:text-white transition">项目历程</a></li>
+          <li><a href="#testimonials" class="hover:text-white transition">用户反馈</a></li>
+          <li><a href="#contact" class="hover:text-white transition">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-gold-light">相关资源</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white transition">《聊斋志异》原文</a></li>
+          <li><a href="#" class="hover:text-white transition">《儒林外史》原文</a></li>
+          <li><a href="#" class="hover:text-white transition">AI语音技术文档</a></li>
+          <li><a href="#" class="hover:text-white transition">话本转化标准</a></li>
+          <li><a href="#" class="hover:text-white transition">项目开源代码</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-500 text-sm">2026 声入人心项目组. 版权所有.</p>
+      <p class="text-gray-500 text-sm">AI赋能经典，话本再现风华</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="text-china-red text-sm font-medium">《聊斋志异》</span>
+        <h3 class="text-2xl font-bold font-calligraphy text-ink mt-1" id="modalTitle">婴宁</h3>
+      </div>
+      <button class="w-10 h-10 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-500 hover:text-china-red transition" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="p-8">
+      <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed" id="modalContent">
+      </div>
+      <div class="mt-8 pt-6 border-t border-gray-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-china-red/10 flex items-center justify-center text-china-red">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div>
+            <div class="text-sm font-medium text-ink">AI 话本配音</div>
+            <div class="text-xs text-gray-500">基于深度学习语音合成</div>
+          </div>
+        </div>
+        <button class="px-6 py-2.5 bg-china-red text-white rounded-xl hover:bg-china-red-dark transition flex items-center gap-2">
+          <i class="fas fa-play"></i>播放音频
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+  <i class="fas fa-arrow-up"></i>
+</div>
+<script>
+  // ===== Scroll Animations =====
+  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  revealElements.forEach(el => revealObserver.observe(el));
+  
+  // ===== Progress Bar =====
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    progressBar.style.width = progress + '%';
+  });
+  
+  // ===== Header Scroll Effect =====
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('shadow-md');
+    } else {
+      header.classList.remove('shadow-md');
+    }
+  });
+  
+  // ===== Back to Top =====
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  });
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  
+  // ===== Mobile Menu =====
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileOverlay = document.getElementById('mobileOverlay');
+  function toggleMobileMenu() {
+    mobileMenu.classList.toggle('open');
+    mobileOverlay.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  }
+  
+  // ===== Carousel =====
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.carousel-dot');
+  const totalSlides = slides.length;
+  let autoPlayInterval;
+  
+  function updateCarousel() {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === currentSlide);
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentSlide);
+    });
+  }
+  
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateCarousel();
+    resetAutoPlay();
+  }
+  
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateCarousel();
+    resetAutoPlay();
+  }
+  
+  function goToSlide(index) {
+    currentSlide = index;
+    updateCarousel();
+    resetAutoPlay();
+  }
+  
+  function startAutoPlay() {
+    autoPlayInterval = setInterval(nextSlide, 5000);
+  }
+  
+  function resetAutoPlay() {
+    clearInterval(autoPlayInterval);
+    startAutoPlay();
+  }
+  
+  startAutoPlay();
+  
+  const carousel = document.getElementById('carousel');
+  carousel.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+  carousel.addEventListener('mouseleave', startAutoPlay);
+  
+  // ===== Modal =====
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalContent = document.getElementById('modalContent');
+  
+  const storyContent = {
+    '婴宁': `
+      <p class="mb-4">莒县罗店有书生王子服，早孤，聪慧绝人。年十四，入泮。母最爱之，寻常不令游郊野。</p>
+      <p class="mb-4">值上元，有舅氏子吴生，邀同眺瞩，方至村外，舅氏家有仆来，招吴去。生见游女如云，乘兴独遨。有女郎携婢，拈梅花一枝，容华绝代，笑容可掬。生注目不移，竟忘顾忌。女过去数武，顾婢曰："个儿郎目灼灼似贼！"遗花地上，笑语自去。</p>
+      <p class="mb-4">生拾花怅然，神魂俱失，怏怏遂返。至家，藏花枕底，垂头而睡，不语亦不食。母忧之，醮禳益剧，肌革锐减。医师诊视，投剂发表，忽忽若迷。</p>
+      <p class="mb-4">母抚问所由，默然不答。适吴生来，嘱秘诘之。吴至榻前，生见之泪下。吴就榻慰解，渐致研诘。生具吐其实，且求谋画。吴笑曰："此愿亦易遂，当为君访之。"</p>
+      <p class="mb-4">后吴生寻至南山，见婴宁于花丛中，天真烂漫，笑靥如花。婴宁本狐女，由鬼母养大，不谙世事，唯知笑耳。王子服至诚所感，终娶婴宁为妻。</p>
+      <p class="mb-4">婴宁以笑解忧，以花传情，虽初时不通人情世故，然其至真至纯，终使阖家欢喜，王母释疑。后婴宁生一子，见人辄笑，亦大有母风焉。</p>
+    `,
+    '梦狼': `
+      <p class="mb-4">白翁，直隶人，长子白甲，为江南县令。翁年逾花甲，闲居故里，日夕忧其子之官况。</p>
+      <p class="mb-4">一夕，翁方卧，梦长子白甲来，衣冠楚楚，然面目有异。翁惊问之，甲曰："儿化身为虎，食人无数矣。"翁骇然，细视之，果见甲身渐变为虎形，目光如炬，齿牙锋利。</p>
+      <p class="mb-4">翁大呼而醒，汗流浃背，心怦怦然不能自已。乃召次子乙，告以所梦，且曰："汝兄在官，恐有不测，宜速往视之。"</p>
+      <p class="mb-4">乙至江南，见其兄白甲果贪虐无状，百姓怨声载道。乙以父梦告之，甲初不信，后果以赃罪被劾，革职查办。甲始悟梦兆之验，悔不当初。</p>
+      <p class="mb-4">白翁闻之，叹曰："吾梦非虚也。虎者，贪暴之象也。吾子化虎食人，乃其贪虐之报也。"乃劝甲改过自新，甲终悟，弃官归隐，白氏一门得以保全。</p>
+    `,
+    '珊瑚': `
+      <p class="mb-4">安大成，重庆人，父亡，母沈氏，性严刻。大成娶珊瑚为妻，珊瑚贤淑温良，侍奉婆婆至孝，晨起问安，夜归侍寝，未尝有违。</p>
+      <p class="mb-4">然沈氏苛待珊瑚，动辄呵斥，珊瑚忍气吞声，不敢有怨言。大成深爱珊瑚，然畏母命，不敢为妻子辩解。后沈氏以珊瑚无子为由，逼大成休妻。</p>
+      <p class="mb-4">大成无奈，含泪写休书。珊瑚被逐，无所归，乃寄居城外尼姑庵中，日夜纺织，自给自足。庵中老尼怜其遭遇，善待之。</p>
+      <p class="mb-4">后沈氏病重，大成求医问药，皆无效。有道士过其门，谓大成曰："汝母之病，非药石所能治，需得前妇珊瑚来侍，方可痊愈。"</p>
+      <p class="mb-4">大成乃寻至尼庵，恳请珊瑚归家。珊瑚不计前嫌，欣然从之。归家后，珊瑚悉心照料婆婆，日夜不离左右。沈氏感其至孝，悔悟前非，病亦渐愈。</p>
+      <p class="mb-4">后沈氏待珊瑚如己出，一家团圆，和睦相处。乡人皆赞珊瑚之贤，谓其以德报怨，真乃女中君子也。</p>
+    `
+  };
+  
+  function openModal(title) {
+    modalTitle.textContent = title;
+    modalContent.innerHTML = storyContent[title] || '<p>内容加载中...</p>';
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeModal(event) {
+    if (!event || event.target === modalOverlay || event.target.closest('button')) {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+  
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      closeModal();
+    }
+  });
+  
+  // ===== Toast =====
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    toastMsg.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+  
+  // ===== Form Submit =====
+  function handleSubmit(e) {
+    e.preventDefault();
+    showToast('感谢您的留言！我们会尽快与您联系。');
+    e.target.reset();
+  }
+  
+  // ===== Audio Toggle =====
+  function toggleAudio(btn) {
+    const icon = btn.querySelector('i');
+    if (icon.classList.contains('fa-play')) {
+      icon.classList.remove('fa-play');
+      icon.classList.add('fa-pause');
+      showToast('开始播放 AI 话本配音');
+    } else {
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-play');
+      showToast('已暂停播放');
+    }
+  }
+  
+  // ===== Smooth Scroll =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        const headerOffset = 80;
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+  
+  // ===== Stats Counter Animation =====
+  const statNumbers = document.querySelectorAll('.stat-number');
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const duration = 2000;
+        const start = performance.now();
+        
+        function update(currentTime) {
+          const elapsed = currentTime - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(easeOut * target);
+          
+          if (target >= 10000) {
+            el.textContent = (current / 1000).toFixed(1) + 'k+';
+          } else {
+            el.textContent = current + (target === 98 ? '%' : '+');
+          }
+          
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          }
+        }
+        
+        requestAnimationFrame(update);
+        statsObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  statNumbers.forEach(el => statsObserver.observe(el));
+</script>
+
+</body>
+</html>
